@@ -1,0 +1,66 @@
+<template>
+  <style>
+      @font-face {
+        font-family: "Nanum Myeongjo";
+        font-weight: 400;
+        src: url("assets/fonts/NanumMyeongjo-Regular.ttf");
+      }
+      @font-face {
+        font-family: "Nanum Myeongjo";
+        font-weight: 700;
+        src: url("assets/fonts/NanumMyeongjo-Bold.ttf");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        color: #f7f1e4;
+        text-align: center;
+        word-break: keep-all;
+      }
+      #louvre-shade {
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(14, 24, 62, 0.5) 0%, rgba(14, 24, 62, 0.36) 24%, transparent 44%);
+      }
+      #louvre-copy {
+        position: absolute;
+        left: 0;
+        top: 84px;
+        width: 1920px;
+        font-family: "Nanum Myeongjo", serif;
+      }
+      #louvre-name {
+        font-size: 128px;
+        font-weight: 700;
+        line-height: 1.25;
+        color: #fff3d6;
+        text-shadow: 0 3px 34px rgba(11, 17, 44, 0.75);
+      }
+      #louvre-line {
+        margin-top: 14px;
+        font-size: 52px;
+        line-height: 1.5;
+        text-shadow: 0 2px 22px rgba(11, 17, 44, 0.9);
+      }
+  </style>
+  <div id="root" data-composition-id="louvre" data-duration="3.6" data-width="1920" data-height="1080">
+    <div id="louvre-shade"></div>
+    <div id="louvre-copy">
+      <h2 id="louvre-name">루브르 박물관</h2>
+      <p id="louvre-line">시간이 예술이 되는 궁전</p>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#louvre-shade", { opacity: 0 }, { opacity: 1, duration: 0.7, ease: "sine.inOut" }, 0.25);
+      tl.fromTo("#louvre-name", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.6);
+      tl.fromTo("#louvre-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.85);
+      tl.fromTo("#louvre-copy", { opacity: 1 }, { opacity: 0, duration: 0.34, ease: "power2.in", immediateRender: false }, 3.1);
+      tl.fromTo("#louvre-shade", { opacity: 1 }, { opacity: 0, duration: 0.45, ease: "sine.inOut", immediateRender: false }, 3.05);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["louvre"] = tl;
+    })();
+  </script>
+</template>

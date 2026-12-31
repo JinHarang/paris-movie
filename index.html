@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>PARIS – The City of Love</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #101828;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: #101828;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+      }
+      #stage {
+        display: block;
+        width: 1920px;
+        height: 1080px;
+      }
+      .scene {
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.4" data-fps="60" data-width="1920" data-height="1080">
+      <!-- 전 장면을 잇는 3D 비행 (src/film.js → lib/film.js) -->
+      <canvas id="stage" class="clip" data-start="0" data-duration="33.4" data-track-index="0" width="1920" height="1080" role="img" aria-label="PARIS"></canvas>
+
+      <!-- 장면별 문구. 전환은 왈츠 마디(1.8초)에 맞춤 -->
+      <div id="opening" class="clip scene" data-composition-id="opening" data-composition-src="compositions/opening.html" data-start="0" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="louvre" class="clip scene" data-composition-id="louvre" data-composition-src="compositions/louvre.html" data-start="3.6" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="cafe" class="clip scene" data-composition-id="cafe" data-composition-src="compositions/cafe.html" data-start="7.2" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="montmartre" class="clip scene" data-composition-id="montmartre" data-composition-src="compositions/montmartre.html" data-start="10.8" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="seine" class="clip scene" data-composition-id="seine" data-composition-src="compositions/seine.html" data-start="14.4" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="eiffel" class="clip scene" data-composition-id="eiffel" data-composition-src="compositions/eiffel.html" data-start="18" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="together" class="clip scene" data-composition-id="together" data-composition-src="compositions/together.html" data-start="21.6" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="night" class="clip scene" data-composition-id="night" data-composition-src="compositions/night.html" data-start="25.2" data-duration="3.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="ending" class="clip scene" data-composition-id="ending" data-composition-src="compositions/ending.html" data-start="28.8" data-duration="4.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <!-- 이 영상을 위해 직접 작곡·합성한 오르골 왈츠 (100BPM) -->
+      <audio id="music" src="assets/music/music-box-waltz.m4a" data-start="0" data-duration="33.4" data-track-index="2" data-volume="1"></audio>
+    </div>
+
+    <script src="lib/film.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

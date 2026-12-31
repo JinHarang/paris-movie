@@ -1,0 +1,43 @@
+<template>
+  <style>
+      @font-face {
+        font-family: "Nanum Myeongjo";
+        font-weight: 400;
+        src: url("assets/fonts/NanumMyeongjo-Regular.ttf");
+      }
+      @font-face {
+        font-family: "Nanum Myeongjo";
+        font-weight: 700;
+        src: url("assets/fonts/NanumMyeongjo-Bold.ttf");
+      }
+      #root {
+        position: absolute;
+        inset: 0;
+        color: #f7f1e4;
+        text-align: center;
+        word-break: keep-all;
+      }
+      #night-title {
+        position: absolute;
+        left: 0;
+        top: 790px;
+        width: 1920px;
+        font-family: "Nanum Myeongjo", serif;
+        font-size: 124px;
+        font-weight: 700;
+        text-shadow: 0 4px 28px rgba(11, 17, 32, 0.95);
+      }
+  </style>
+  <div id="root" data-composition-id="night" data-duration="3.6" data-width="1920" data-height="1080">
+    <h2 id="night-title">빛으로 물드는 낭만의 밤</h2>
+  </div>
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#night-title", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.9);
+      tl.fromTo("#night-title", { opacity: 1 }, { opacity: 0, duration: 0.34, ease: "power2.in", immediateRender: false }, 3.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["night"] = tl;
+    })();
+  </script>
+</template>

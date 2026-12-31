@@ -1,0 +1,16 @@
+{
+  "name": "paris-movie",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.83 preview",
+    "build": "node src/build.mjs",
+    "check": "npx --yes hyperframes@0.10.83 check",
+    "render": "npx --yes hyperframes@0.10.83 render",
+    "share": "npx --yes hyperframes@0.10.83 share"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
+  }
+}

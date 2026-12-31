@@ -1,0 +1,13 @@
+# 만들어지는 파일
+renders/
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+node_modules/
+.media/
+# 이전 버전용 그림과 코드 (지금 영상에는 쓰지 않음)
+images/*
+!images/SOURCES.md
+lib/world.js
+lib/three.r188.min.js
+assets/fonts/GowunBatang-*.ttf

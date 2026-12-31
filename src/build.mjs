@@ -1,0 +1,3 @@
+import {build} from 'esbuild';import {readFile} from 'fs/promises';
+const fixed={name:'fixed',setup(b){b.onLoad({filter:/three[\\/]build[\\/].*\.js$/},async({path})=>({loader:'js',contents:'const __rnd=(()=>{let s=20260>>>0;return()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);})();\nconst __noLoop=()=>0;\n'+(await readFile(path,'utf8')).replace(/Math\.random\(\)/g,'__rnd()').replace(/\b(?:\w+\.)?(?:request|cancel)AnimationFrame\(/g,'__noLoop(')}));}};
+await build({entryPoints:['src/film.js'],outfile:'lib/film.js',bundle:true,minify:true,format:'iife',target:'es2022',legalComments:'eof',plugins:[fixed],logLevel:'warning'});console.log('built');
